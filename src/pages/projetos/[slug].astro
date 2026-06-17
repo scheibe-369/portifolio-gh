@@ -1,0 +1,58 @@
+---
+import ProjectLayout from '@/layouts/ProjectLayout.astro';
+import { getAllProjects } from '@/modules/projects/utils/getProject';
+import CaseStudyHero from '@/modules/projects/components/CaseStudyHero.astro';
+import CaseStudyBody from '@/modules/projects/components/CaseStudyBody.astro';
+import FeatureList from '@/modules/projects/components/FeatureList.astro';
+import StackList from '@/modules/projects/components/StackList.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { contact } from '@/modules/contact/data/contact';
+
+export function getStaticPaths() {
+  return getAllProjects().map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectLayout project={project}>
+  <CaseStudyHero project={project} />
+  <CaseStudyBody project={project} />
+  <FeatureList items={project.features} />
+  <StackList items={project.stack} />
+
+  <section class="case-cta section">
+    <div class="container">
+      <div class="case-cta__inner" data-reveal>
+        <h2 class="display-3">Quer um sistema assim no seu negócio?</h2>
+        <div class="case-cta__actions">
+          <Button href={contact.whatsappUrl} external variant="primary" size="lg">
+            <Icon name="whatsapp" size={18} /> Falar com a GH
+          </Button>
+          <Button href="/#projetos" variant="ghost" size="lg">
+            <Icon name="arrow-left" size={18} /> Ver outros projetos
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</ProjectLayout>
+
+<style>
+  .case-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    text-align: center;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--hairline-soft);
+    background: var(--surface-card);
+  }
+  .case-cta__actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+</style>

@@ -1,0 +1,94 @@
+---
+import Mark from '@/modules/brand/components/Mark.astro';
+import Wordmark from '@/modules/brand/components/Wordmark.astro';
+import Icon from '@/components/ui/Icon.astro';
+import MobileNav from './MobileNav.tsx';
+import { navLinks } from '../data/nav';
+import { contact } from '@/modules/contact/data/contact';
+---
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__brand" href="/" aria-label="Growth Hub, início">
+      <Mark size={30} />
+      <Wordmark variant="white" height={17} class="nav__wordmark" />
+    </a>
+
+    <nav class="nav__links" aria-label="Navegação principal">
+      {navLinks.map((l) => <a class="nav__link" href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <a class="nav__cta" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
+      <Icon name="whatsapp" size={15} />
+      <span>Fale com a GH</span>
+    </a>
+
+    <MobileNav client:idle links={navLinks} whatsappUrl={contact.whatsappUrl} />
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    background: color-mix(in srgb, var(--c-bg) 70%, transparent);
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 70px;
+  }
+  .nav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: opacity 0.25s;
+  }
+  .nav__brand:hover { opacity: 0.82; }
+
+  .nav__links { display: flex; align-items: center; gap: 2rem; }
+  .nav__link {
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--c-ink-dim);
+    transition: color 0.25s;
+  }
+  .nav__link:hover { color: var(--c-ink); }
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 1.5px;
+    background: var(--c-accent-2);
+    transition: width 0.3s var(--ease-out);
+  }
+  .nav__link:hover::after { width: 100%; }
+
+  .nav__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline);
+    color: var(--c-ink);
+    transition: border-color 0.3s, color 0.3s, transform 0.3s var(--ease-out);
+  }
+  .nav__cta:hover { border-color: var(--c-accent-2); color: #fff; transform: translateY(-1px); }
+  .nav__cta :global(svg) { color: #25d366; }
+
+  @media (max-width: 820px) {
+    .nav__links, .nav__cta { display: none; }
+    .nav__wordmark { display: none; }
+  }
+</style>

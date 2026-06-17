@@ -1,0 +1,116 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import GlowBackdrop from '@/components/ui/GlowBackdrop.astro';
+import Mark from '@/modules/brand/components/Mark.astro';
+import { contact } from '@/modules/contact/data/contact';
+
+const capabilities = [
+  'Sites & Landing pages',
+  'SaaS',
+  'CRM & Pipelines',
+  'Agentes de IA',
+  'Áreas de membros',
+  'Automação de cobrança',
+];
+---
+
+<section class="hero">
+  <GlowBackdrop variant="hero" />
+  <div class="hero__mark" aria-hidden="true"><Mark size={120} /></div>
+
+  <div class="container hero__inner">
+    <span class="eyebrow" data-reveal>Growth Hub · Agência de tecnologia · Desde 2024</span>
+
+    <h1 class="hero__title display-1" data-reveal style="--reveal-delay:60ms">
+      Da ideia ao <span class="text-gradient">deploy</span>.<br />
+      Sites, sistemas e <span class="text-accent">agentes de IA</span> sob medida.
+    </h1>
+
+    <p class="hero__lead" data-reveal style="--reveal-delay:140ms">
+      A GH desenha e constrói sites, SaaS, CRMs, áreas de membros e agentes de IA
+      que atendem, vendem e cobram, conectados ao WhatsApp, Instagram e aos
+      sistemas que o seu negócio já usa.
+    </p>
+
+    <div class="hero__actions" data-reveal style="--reveal-delay:220ms">
+      <Button href="#projetos" variant="primary" size="lg">
+        Ver projetos <Icon name="arrow-down" size={18} />
+      </Button>
+      <Button href={contact.whatsappUrl} external variant="outline" size="lg">
+        <Icon name="whatsapp" size={18} /> Fale com a GH
+      </Button>
+    </div>
+
+    <ul class="hero__caps" data-reveal style="--reveal-delay:300ms" role="list">
+      {capabilities.map((cap) => <li>{cap}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4.5rem, 12vh, 9rem) clamp(3rem, 7vw, 5rem);
+  }
+  .hero__inner { position: relative; z-index: 2; }
+
+  .hero__mark {
+    position: absolute;
+    z-index: 1;
+    top: clamp(2rem, 8vw, 5rem);
+    right: clamp(-1rem, 4vw, 4rem);
+    opacity: 0.16;
+    filter: saturate(1.2);
+    pointer-events: none;
+  }
+  .hero__mark :global(.mark) { width: clamp(120px, 22vw, 260px); height: auto; }
+
+  .hero__title {
+    max-width: 18ch;
+    margin-top: 1.6rem;
+    font-weight: 600;
+    line-height: 1.02;
+  }
+  .hero__lead {
+    max-width: 54ch;
+    margin-top: 1.8rem;
+    font-size: clamp(1.08rem, 1rem + 0.5vw, 1.32rem);
+    line-height: 1.6;
+    color: var(--c-ink-dim);
+  }
+  .hero__actions {
+    margin-top: 2.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .hero__caps {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--hairline-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+  }
+  .hero__caps li {
+    position: relative;
+    font-size: 0.92rem;
+    color: var(--c-ink-dim);
+    padding-left: 1.3rem;
+  }
+  .hero__caps li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-accent);
+  }
+</style>

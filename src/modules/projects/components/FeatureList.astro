@@ -1,0 +1,71 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { ProjectFeature } from '../types/project';
+
+interface Props {
+  items: ProjectFeature[];
+}
+const { items } = Astro.props;
+---
+
+<section class="features">
+  <div class="container">
+    <header class="features__head" data-reveal>
+      <span class="eyebrow">Entregue</span>
+      <h2 class="display-3">O que foi construído</h2>
+    </header>
+    <ul class="features__grid" role="list">
+      {items.map((feature, i) => (
+        <li class="feature" data-reveal style={`--reveal-delay:${(i % 2) * 80}ms`}>
+          <span class="feature__icon" aria-hidden="true">
+            <Icon name={feature.icon} />
+          </span>
+          <span class="feature__label">{feature.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .features { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .features__head { margin-bottom: clamp(1.8rem, 4vw, 2.6rem); }
+  .features__head h2 { margin-top: 0.8rem; }
+
+  .features__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 0.9rem;
+  }
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.3rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-card);
+    border: 1px solid var(--hairline-soft);
+    transition: border-color 0.35s, background-color 0.35s, transform 0.35s var(--ease-out);
+  }
+  .feature:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--hairline));
+    background: var(--surface-card-hover);
+    transform: translateY(-2px);
+  }
+  .feature__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .feature__icon :global(svg) { width: 25px; height: 25px; }
+  .feature__label { font-size: 0.98rem; line-height: 1.4; }
+</style>

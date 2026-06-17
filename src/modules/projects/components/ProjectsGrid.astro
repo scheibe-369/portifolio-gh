@@ -1,0 +1,31 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { getAllProjects } from '../utils/getProject';
+
+const projects = getAllProjects();
+---
+
+<ul class="grid" role="list">
+  {projects.map((project, i) => (
+    <li class="grid__item" style={`--reveal-delay:${(i % 3) * 90}ms`}>
+      <ProjectCard project={project} index={i} loading={i < 2 ? 'eager' : 'lazy'} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: clamp(1.4rem, 3vw, 2.1rem);
+  }
+  .grid__item { display: flex; }
+  .grid__item > :global(*) { width: 100%; }
+
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

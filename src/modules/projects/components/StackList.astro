@@ -1,0 +1,35 @@
+---
+import Tag from '@/components/ui/Tag.astro';
+
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<section class="stacksec">
+  <div class="container">
+    <header class="stacksec__head" data-reveal>
+      <span class="eyebrow">Stack &amp; integrações</span>
+    </header>
+    <ul class="stacksec__list" role="list" data-reveal>
+      {items.map((item) => (
+        <li><Tag variant="outline">{item}</Tag></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stacksec { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .stacksec__head { margin-bottom: 1.5rem; }
+  .stacksec__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  .stacksec__list :global(.tag) { font-size: 0.9rem; padding: 0.55rem 1rem; }
+</style>

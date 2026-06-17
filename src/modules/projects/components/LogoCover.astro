@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { LogoPlate } from '../types/project';
+
+interface Props {
+  cover: ImageMetadata;
+  alt: string;
+  plate: LogoPlate;
+  accent: string;
+  plateBg?: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const { cover, alt, plate, accent, plateBg, loading = 'lazy', class: className } = Astro.props;
+// nunca renderizar acima do intrínseco (evita upscale borrado de logos pequenas, ex.: newcar 225px)
+const renderWidth = Math.min(560, cover.width);
+const styleVars = `--accent:${accent};${plateBg ? `--plate-bg:${plateBg};` : ''}`;
+---
+
+<div class:list={['cover', `cover--${plate}`, className]} style={styleVars}>
+  <div class="cover__glow" aria-hidden="true"></div>
+  <div class="cover__plate">
+    <Image
+      src={cover}
+      alt={alt}
+      width={renderWidth}
+      densities={[1, 2]}
+      format="webp"
+      loading={loading}
+      decoding="async"
+      class="cover__img"
+    />
+  </div>
+</div>
+
+<style>
+  .cover {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    display: grid;
+    place-items: center;
+    padding: clamp(1.4rem, 4vw, 2.2rem);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background:
+      radial-gradient(130% 120% at 50% -12%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 56%),
+      linear-gradient(180deg, var(--c-bg-elev) 0%, var(--c-bg-deep) 100%);
+    isolation: isolate;
+  }
+  .cover__glow {
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    background: radial-gradient(80% 60% at 50% 120%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .cover__plate {
+    position: relative;
+    z-index: 1;
+    width: min(72%, 230px);
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.55s var(--ease-out);
+  }
+  .cover__img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* --- estratégias de placa ---
+     plateBg (quando informado) = cor exata do fundo do PNG → funde sem emenda. */
+  .cover--transparent .cover__plate {
+    background: var(--plate-bg, transparent);
+    padding: 5%;
+  }
+
+  .cover--dark .cover__plate {
+    background: var(--plate-bg, linear-gradient(180deg, #11152a, #0b0e1c));
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--hairline));
+    box-shadow: 0 22px 50px -26px rgba(0, 0, 0, 0.85);
+    padding: 9%;
+  }
+
+  .cover--light .cover__plate {
+    background: var(--plate-bg, #ffffff);
+    box-shadow: 0 22px 50px -26px rgba(0, 0, 0, 0.55);
+    padding: 11%;
+  }
+
+  .cover--accent .cover__plate {
+    background: var(--plate-bg, color-mix(in srgb, var(--accent) 16%, var(--c-bg-elev)));
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    padding: 10%;
+  }
+</style>

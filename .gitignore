@@ -1,0 +1,38 @@
+# build output
+dist/
+.output/
+
+# dependencies
+node_modules/
+
+# astro
+.astro/
+
+# cloudflare wrangler (estado local)
+.wrangler/
+
+# environment
+.env
+.env.production
+.env.*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# screenshots de verificação local
+.shots/
+
+# editor / os
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db
+
+# projeto separado (repo próprio: scheibe-369/iara-presente-dois-meses)
+heart/
+
+# screenshots de debug soltos
+errodimensao.png

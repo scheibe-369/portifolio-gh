@@ -1,0 +1,33 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+const { id, eyebrow, title, lead, align = 'left', class: className } = Astro.props;
+const hasHead = Boolean(eyebrow || title || lead);
+---
+
+<section id={id} class:list={['section', className]} data-align={align}>
+  <div class="container">
+    {hasHead && (
+      <header class="section__head" data-reveal>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        {title && <h2 class="section__title display-2">{title}</h2>}
+        {lead && <p class="section__lead text-dim">{lead}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section__head { max-width: 46ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  [data-align='center'] .section__head { margin-inline: auto; text-align: center; }
+  [data-align='center'] .section__head .eyebrow::before { display: none; }
+  .section__title { margin-top: 1.1rem; }
+  .section__lead { margin-top: 1.1rem; font-size: 1.1rem; }
+</style>

@@ -1,0 +1,62 @@
+/* ============================================================
+   GH (Growth Hub) — Design Tokens
+   Fonte única de verdade da identidade visual.
+   Paleta derivada da marca: roxo #694de2 · preto #161616 · off-white #ededed
+   ============================================================ */
+:root {
+  /* ---- Base / superfícies ---- */
+  --c-bg: #161616;
+  --c-bg-2: #19191b;
+  --c-bg-elev: #1e1e22;
+  --c-bg-deep: #101011;
+
+  /* ---- Tinta / texto ---- */
+  --c-ink: #ededed;
+  --c-ink-dim: #a7a7ae;
+  --c-ink-faint: #6c6c75;
+
+  /* ---- Acento da marca (roxo) ---- */
+  --c-accent: #694de2;
+  --c-accent-2: #8b73ff;
+  --c-accent-soft: #c9bcff;
+
+  /* ---- Derivados ---- */
+  --grad-brand: linear-gradient(135deg, #8b73ff 0%, #694de2 48%, #161616 120%);
+  --grad-ink: linear-gradient(180deg, #ffffff 0%, #b9b9c2 100%);
+  --glow: rgba(105, 77, 226, 0.34);
+  --glow-strong: rgba(105, 77, 226, 0.55);
+  --hairline: rgba(237, 237, 237, 0.10);
+  --hairline-soft: rgba(237, 237, 237, 0.055);
+  --surface-card: rgba(255, 255, 255, 0.018);
+  --surface-card-hover: rgba(255, 255, 255, 0.04);
+
+  /* ---- Tipografia ---- */
+  --font-display: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.16em;
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --container-narrow: 880px;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --section-y: clamp(4.5rem, 11vh, 9rem);
+
+  /* ---- Formas ---- */
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Sombra ---- */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+  --shadow-glow: 0 30px 80px -40px var(--glow-strong);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.55s;
+
+  /* ---- Acento por contexto (sobrescrito por card/case study) ---- */
+  --accent: var(--c-accent);
+}

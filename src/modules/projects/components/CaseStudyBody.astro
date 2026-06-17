@@ -1,0 +1,42 @@
+---
+import type { Project } from '../types/project';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<section class="cbody">
+  <div class="container cbody__inner">
+    <div class="cbody__block" data-reveal>
+      <span class="eyebrow">O desafio</span>
+      <p class="cbody__text">{project.problem}</p>
+    </div>
+    <div class="cbody__block" data-reveal>
+      <span class="eyebrow">A solução</span>
+      <p class="cbody__text">{project.solution}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cbody { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .cbody__inner {
+    max-width: var(--container-narrow);
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  .cbody__block { padding-left: clamp(1rem, 2.5vw, 1.6rem); border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+  .cbody__block .eyebrow { margin-bottom: 1rem; }
+  .cbody__block .eyebrow::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .cbody__text {
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+    line-height: 1.55;
+    color: var(--c-ink);
+    letter-spacing: -0.005em;
+  }
+  @media (min-width: 760px) {
+    .cbody__inner { grid-template-columns: 1fr 1fr; }
+  }
+</style>

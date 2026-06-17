@@ -1,0 +1,27 @@
+---
+/** Tipografia/wordmark da marca GH. viewBox 1554.1 x 290.9 */
+interface Props {
+  variant?: 'white' | 'purple';
+  height?: number;
+  class?: string;
+  title?: string;
+}
+const { variant = 'white', height = 24, class: className, title = 'Growth Hub' } = Astro.props;
+const src = variant === 'purple' ? '/brand/tipografia-roxa.svg' : '/brand/tipografia-branca.svg';
+const ratio = 1554.1 / 290.9;
+const h = height;
+const w = Math.round(height * ratio);
+---
+
+<img
+  src={src}
+  alt={title}
+  width={w}
+  height={h}
+  class:list={['wordmark', className]}
+  decoding="async"
+/>
+
+<style>
+  .wordmark { display: block; }
+</style>

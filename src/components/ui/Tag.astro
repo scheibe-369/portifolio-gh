@@ -1,0 +1,40 @@
+---
+interface Props {
+  variant?: 'default' | 'accent' | 'outline';
+  class?: string;
+}
+const { variant = 'default', class: className } = Astro.props;
+---
+
+<span class:list={['tag', `tag--${variant}`, className]}><slot /></span>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.4rem 0.8rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .tag--default {
+    background: var(--surface-card-hover);
+    color: var(--c-ink-dim);
+    border: 1px solid var(--hairline-soft);
+  }
+  .tag--accent {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--c-accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  }
+  .tag--outline {
+    background: transparent;
+    color: var(--c-ink-dim);
+    border: 1px solid var(--hairline);
+  }
+</style>

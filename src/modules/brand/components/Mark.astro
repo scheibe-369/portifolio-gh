@@ -1,0 +1,25 @@
+---
+/** Símbolo da marca GH (roxo). viewBox 720 x 638.1 */
+interface Props {
+  size?: number;
+  class?: string;
+  title?: string;
+}
+const { size = 40, class: className, title = 'Growth Hub' } = Astro.props;
+const ratio = 720 / 638.1;
+const h = size;
+const w = Math.round(size * ratio);
+---
+
+<img
+  src="/brand/simbolo-roxo.svg"
+  alt={title}
+  width={w}
+  height={h}
+  class:list={['mark', className]}
+  decoding="async"
+/>
+
+<style>
+  .mark { display: block; }
+</style>

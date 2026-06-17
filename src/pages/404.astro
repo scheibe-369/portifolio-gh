@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import GlowBackdrop from '@/components/ui/GlowBackdrop.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada · GH"
+  description="A página que você procura não existe ou foi movida."
+  noindex={true}
+>
+  <section class="nf section">
+    <GlowBackdrop variant="hero" />
+    <div class="container nf__inner">
+      <span class="nf__code text-gradient">404</span>
+      <h1 class="display-2">Esta página saiu do ar.</h1>
+      <p class="text-dim nf__text">O link pode estar quebrado ou o conteúdo foi movido.</p>
+      <Button href="/" variant="primary" size="lg">
+        <Icon name="arrow-left" size={18} /> Voltar ao início
+      </Button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { position: relative; overflow: hidden; min-height: 70vh; display: grid; place-items: center; }
+  .nf__inner { position: relative; z-index: 1; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+  .nf__code { font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 14vw, 9rem); line-height: 1; }
+  .nf__text { max-width: 40ch; }
+  .nf__inner :global(.btn) { margin-top: 0.8rem; }
+</style>

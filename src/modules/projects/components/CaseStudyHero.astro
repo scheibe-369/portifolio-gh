@@ -1,0 +1,92 @@
+---
+import LogoCover from './LogoCover.astro';
+import Tag from '@/components/ui/Tag.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import GlowBackdrop from '@/components/ui/GlowBackdrop.astro';
+import { contact } from '@/modules/contact/data/contact';
+import type { Project } from '../types/project';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<header class="chero">
+  <GlowBackdrop variant="section" />
+  <div class="container chero__inner">
+    <a class="chero__back" href="/#projetos">
+      <Icon name="arrow-left" size={16} /> Todos os projetos
+    </a>
+
+    <div class="chero__grid">
+      <div class="chero__text">
+        <div class="chero__meta">
+          <Tag variant="accent">{project.category}</Tag>
+          <span class="chero__year">{project.year}</span>
+        </div>
+        <h1 class="chero__title display-1">{project.name}</h1>
+        <p class="chero__lead">{project.summary}</p>
+        <div class="chero__actions">
+          <Button href={contact.whatsappUrl} external variant="primary" size="lg">
+            <Icon name="whatsapp" size={18} /> Quero algo assim
+          </Button>
+        </div>
+      </div>
+
+      <div class="chero__cover" data-reveal>
+        <LogoCover
+          cover={project.cover}
+          alt={project.coverAlt}
+          plate={project.plate}
+          accent={project.accent}
+          loading="eager"
+        />
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .chero { position: relative; overflow: hidden; padding-top: clamp(2.5rem, 6vw, 4rem); }
+  .chero__inner { position: relative; z-index: 1; }
+
+  .chero__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--c-ink-dim);
+    transition: color 0.25s, gap 0.3s var(--ease-out);
+  }
+  .chero__back:hover { color: var(--c-ink); gap: 0.75rem; }
+
+  .chero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(2.2rem, 5vw, 3.6rem);
+    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .chero__meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
+  .chero__year { font-size: 0.9rem; color: var(--c-ink-faint); font-variant-numeric: tabular-nums; }
+
+  .chero__title { margin-bottom: 1.3rem; }
+  .chero__lead {
+    max-width: 46ch;
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--c-ink-dim);
+  }
+  .chero__actions { margin-top: 2rem; }
+
+  .chero__cover :global(.cover) { aspect-ratio: 4 / 3; }
+
+  @media (max-width: 860px) {
+    .chero__grid { grid-template-columns: 1fr; }
+    .chero__cover { order: -1; max-width: 460px; }
+  }
+</style>

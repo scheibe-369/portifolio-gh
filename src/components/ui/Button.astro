@@ -1,0 +1,67 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'ghost' | 'outline';
+  size?: 'md' | 'lg';
+  external?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'primary', size = 'md', external = false, class: className } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const rel = external ? 'noopener noreferrer' : undefined;
+const target = external ? '_blank' : undefined;
+---
+
+<Tag
+  href={href}
+  rel={rel}
+  target={target}
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, className]}
+>
+  <span class="btn__label"><slot /></span>
+</Tag>
+
+<style>
+  .btn {
+    --btn-bg: var(--c-accent);
+    --btn-fg: #fff;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-family: var(--font-body);
+    font-weight: 500;
+    line-height: 1;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    transition: transform 0.4s var(--ease-out), background-color 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.4s;
+    isolation: isolate;
+  }
+  .btn--md { padding: 0.85rem 1.5rem; font-size: 0.95rem; }
+  .btn--lg { padding: 1.05rem 1.9rem; font-size: 1.02rem; }
+
+  .btn--primary {
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: 0 10px 30px -12px var(--glow-strong);
+  }
+  .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 18px 44px -14px var(--glow-strong); }
+
+  .btn--outline {
+    background: transparent;
+    color: var(--c-ink);
+    border: 1px solid var(--hairline);
+  }
+  .btn--outline:hover { border-color: var(--c-accent-2); color: #fff; transform: translateY(-2px); }
+
+  .btn--ghost {
+    background: var(--surface-card-hover);
+    color: var(--c-ink);
+  }
+  .btn--ghost:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+
+  .btn__label { display: inline-flex; align-items: center; gap: 0.55em; }
+  .btn :global(svg) { transition: transform 0.4s var(--ease-out); }
+  .btn:hover :global(svg) { transform: translate(2px, -2px); }
+</style>

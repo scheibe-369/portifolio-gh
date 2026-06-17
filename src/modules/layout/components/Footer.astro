@@ -1,0 +1,127 @@
+---
+import Mark from '@/modules/brand/components/Mark.astro';
+import Icon from '@/components/ui/Icon.astro';
+import GlowBackdrop from '@/components/ui/GlowBackdrop.astro';
+import { navLinks } from '../data/nav';
+import { contact } from '@/modules/contact/data/contact';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <GlowBackdrop variant="footer" />
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="footer__logo" aria-label="Growth Hub, início"><Mark size={42} /></a>
+      <p class="footer__tag text-dim">
+        Automação, IA, sites e sistemas sob medida<br />pra empresas que crescem rápido.
+      </p>
+      <a class="footer__site" href={contact.website} target="_blank" rel="noopener noreferrer">
+        <Icon name="globe" size={15} /> {contact.websiteDisplay}
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </div>
+
+    <nav class="footer__col" aria-label="Navegação do rodapé">
+      <span class="footer__label">Navegação</span>
+      {navLinks.map((l) => <a class="footer__link" href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="footer__col">
+      <span class="footer__label">Contato</span>
+      <a class="footer__link" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
+        <Icon name="whatsapp" size={16} /> {contact.whatsappDisplay}
+      </a>
+      <a class="footer__link" href={contact.emailUrl}>
+        <Icon name="mail" size={16} /> {contact.email}
+      </a>
+    </div>
+
+    <div class="footer__col">
+      <span class="footer__label">Social</span>
+      <a class="footer__link" href={contact.website} target="_blank" rel="noopener noreferrer">
+        <Icon name="globe" size={16} /> Site oficial
+      </a>
+      <a class="footer__link" href={contact.instagram} target="_blank" rel="noopener noreferrer">
+        <Icon name="instagram" size={16} /> {contact.instagramHandle}
+      </a>
+    </div>
+  </div>
+
+  <div class="container footer__base">
+    <span>© {year} Growth Hub. Todos os direitos reservados.</span>
+    <span class="text-dim">Sistemas sob medida &amp; Agentes de IA</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    margin-top: var(--section-y);
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    border-top: 1px solid var(--hairline-soft);
+  }
+  .footer__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.5fr 0.85fr 1.15fr 1fr;
+    gap: 2.6rem;
+    padding-bottom: 3.5rem;
+  }
+  .footer__logo { display: inline-block; }
+  .footer__tag { margin-top: 1.3rem; max-width: 34ch; line-height: 1.55; }
+  .footer__site {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    color: var(--c-accent-soft);
+    transition: color 0.25s, gap 0.25s var(--ease-out);
+    width: fit-content;
+  }
+  .footer__site:hover { color: #fff; gap: 0.65rem; }
+  .footer__site :global(svg) { color: var(--c-accent-2); flex-shrink: 0; }
+
+  .footer__col { display: flex; flex-direction: column; gap: 0.9rem; }
+  .footer__label {
+    font-size: 0.74rem;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-faint);
+    margin-bottom: 0.4rem;
+  }
+  .footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--c-ink-dim);
+    transition: color 0.25s, transform 0.25s var(--ease-out);
+    width: fit-content;
+  }
+  .footer__link:hover { color: var(--c-ink); transform: translateX(3px); }
+  .footer__link :global(svg) { color: var(--c-accent-2); flex-shrink: 0; }
+
+  .footer__base {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--hairline-soft);
+    font-size: 0.86rem;
+    color: var(--c-ink-faint);
+  }
+
+  @media (max-width: 960px) {
+    .footer__inner { grid-template-columns: 1fr 1fr; gap: 2.2rem; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 540px) {
+    .footer__inner { grid-template-columns: 1fr; gap: 2.2rem; }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Hero from '@/modules/hero/components/Hero.astro';
+import ProjectsGrid from '@/modules/projects/components/ProjectsGrid.astro';
+import About from '@/modules/about/components/About.astro';
+import Contact from '@/modules/contact/components/Contact.astro';
+
+const title = 'GH · Growth Hub · Sites, sistemas e agentes de IA sob medida';
+const description =
+  'A GH (Growth Hub) cria sites, SaaS, CRMs, áreas de membros e agentes de IA conectados a WhatsApp, Instagram, Stripe e Asaas. Veja o portfólio de projetos.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero />
+
+  <Section
+    id="projetos"
+    eyebrow="Portfólio"
+    title="Projetos que construímos"
+    lead="Seis sistemas reais, de SaaS a agentes de IA, desenhados, construídos e colocados no ar pela GH."
+  >
+    <ProjectsGrid />
+  </Section>
+
+  <About />
+  <Contact />
+</BaseLayout>

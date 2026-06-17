@@ -1,0 +1,164 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const pillars = [
+  {
+    title: 'Automações',
+    icon: 'solar:bolt-circle-bold-duotone',
+    body: 'Workflows complexos integrando APIs, webhooks e LLMs em pipelines confiáveis.',
+  },
+  {
+    title: 'Agentes de IA',
+    icon: 'solar:cpu-bolt-bold-duotone',
+    body: 'Agentes no WhatsApp e Instagram com Claude, Gemini ou GPT, plugados a CRMs e bases de conhecimento.',
+  },
+  {
+    title: 'Sistemas & CRM sob medida',
+    icon: 'solar:widget-5-bold-duotone',
+    body: 'CRMs e dashboards desenhados pro nicho do cliente, com pipelines visuais e automações nativas.',
+  },
+  {
+    title: 'SaaS sob medida',
+    icon: 'solar:rocket-2-bold-duotone',
+    body: 'Plataformas completas: autenticação, billing, multi-tenancy e dashboards operacionais.',
+  },
+  {
+    title: 'Sites & estrutura digital',
+    icon: 'solar:monitor-smartphone-bold-duotone',
+    body: 'Sites estratégicos e landing pages de alta conversão, integrados direto a automações e CRM.',
+  },
+  {
+    title: 'Growth Map',
+    icon: 'solar:routing-2-bold-duotone',
+    body: 'Diagnóstico do estágio do negócio, mapa dos gargalos de crescimento e um roadmap prático de execução.',
+  },
+];
+
+const techStack = [
+  'OpenAI', 'Claude', 'Gemini', 'Llama', 'n8n', 'Supabase',
+  'Vercel', 'Stripe', 'Asaas', 'Zapier', 'Meta', 'Google Ads',
+];
+---
+
+<section id="sobre" class="about section">
+  <div class="container">
+    <div class="about__head">
+      <div data-reveal>
+        <span class="eyebrow">Sobre a GH</span>
+        <h2 class="display-2 about__title">
+          Agência de tecnologia para empresas que crescem rápido.
+        </h2>
+      </div>
+      <p class="about__lead text-dim" data-reveal style="--reveal-delay:100ms">
+        Desde 2024, a Growth Hub desenvolve infraestrutura digital sob medida:
+        de automações e agentes de IA a CRMs, SaaS e sites. Cada projeto deste
+        portfólio foi desenhado, construído e colocado no ar pela nossa equipe,
+        do diagnóstico ao deploy.
+      </p>
+    </div>
+
+    <ul class="about__grid" role="list">
+      {pillars.map((p, i) => (
+        <li class="pillar" data-reveal style={`--reveal-delay:${(i % 2) * 90}ms`}>
+          <span class="pillar__icon" aria-hidden="true"><Icon name={p.icon} /></span>
+          <h3 class="pillar__title">{p.title}</h3>
+          <p class="pillar__body text-dim">{p.body}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="about__tech" data-reveal>
+      <span class="about__tech-label">A tecnologia por trás</span>
+      <ul class="about__tech-list" role="list">
+        {techStack.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__head {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin-bottom: clamp(2.6rem, 5vw, 4rem);
+  }
+  .about__title { margin-top: 1.1rem; max-width: 18ch; }
+  .about__lead { font-size: 1.1rem; line-height: 1.6; }
+
+  .about__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+  }
+  .pillar {
+    padding: 1.7rem 1.6rem;
+    border-radius: var(--radius);
+    background: var(--surface-card);
+    border: 1px solid var(--hairline-soft);
+    transition: border-color 0.4s, background-color 0.4s, transform 0.4s var(--ease-out);
+  }
+  .pillar:hover {
+    border-color: color-mix(in srgb, var(--c-accent) 40%, var(--hairline));
+    background: var(--surface-card-hover);
+    transform: translateY(-4px);
+  }
+  .pillar__icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    color: var(--c-accent-2);
+    background: color-mix(in srgb, var(--c-accent) 15%, transparent);
+    margin-bottom: 1.1rem;
+  }
+  .pillar__icon :global(svg) { width: 26px; height: 26px; }
+  .pillar__title { font-size: 1.2rem; margin-bottom: 0.6rem; }
+  .pillar__body { font-size: 0.96rem; line-height: 1.55; }
+
+  .about__tech {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-top: clamp(1.8rem, 4vw, 2.4rem);
+    border-top: 1px solid var(--hairline-soft);
+  }
+  .about__tech-label {
+    display: block;
+    font-size: 0.74rem;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-faint);
+    margin-bottom: 1.2rem;
+  }
+  .about__tech-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.7rem;
+  }
+  .about__tech-list li {
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline);
+    background: var(--surface-card);
+    color: var(--c-ink-dim);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out);
+  }
+  .about__tech-list li:hover {
+    color: var(--c-ink);
+    border-color: color-mix(in srgb, var(--c-accent) 40%, var(--hairline));
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 760px) {
+    .about__head { grid-template-columns: 1fr; align-items: start; }
+  }
+</style>

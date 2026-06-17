@@ -1,0 +1,70 @@
+---
+/** Atmosfera: brilho radial roxo decorativo. Pure CSS, zero JS. */
+interface Props {
+  variant?: 'hero' | 'section' | 'footer';
+  class?: string;
+}
+const { variant = 'section', class: className } = Astro.props;
+---
+
+<div class:list={['glow', `glow--${variant}`, className]} aria-hidden="true"></div>
+
+<style>
+  .glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .glow::before,
+  .glow::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+  }
+
+  /* Hero — grande brilho central no topo + secundário */
+  .glow--hero::before {
+    width: min(70vw, 760px);
+    height: min(48vh, 520px);
+    top: -16%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, var(--glow-strong), transparent 68%);
+    opacity: 0.9;
+  }
+  .glow--hero::after {
+    width: 420px;
+    height: 420px;
+    right: -8%;
+    bottom: -22%;
+    background: radial-gradient(circle, rgba(105, 77, 226, 0.22), transparent 70%);
+  }
+
+  .glow--section::before {
+    width: 560px;
+    height: 560px;
+    top: -30%;
+    left: -12%;
+    background: radial-gradient(circle, rgba(105, 77, 226, 0.16), transparent 70%);
+  }
+
+  .glow--footer::before {
+    width: min(90vw, 900px);
+    height: 360px;
+    left: 50%;
+    bottom: -50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, var(--glow), transparent 70%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .glow--hero::before { animation: glow-breathe 9s var(--ease-in-out) infinite; }
+  }
+  @keyframes glow-breathe {
+    0%, 100% { opacity: 0.78; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+  }
+</style>
